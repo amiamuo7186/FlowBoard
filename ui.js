@@ -199,3 +199,10 @@ export function Convertir(str) {
 export function validation(form){
   
 }
+export function afficherLoading() {
+    loading.classList.remove("hidden");
+}
+
+ export function cacherLoading() {
+    loading.classList.add("hidden");
+}

@@ -7,7 +7,7 @@ import {
   dialog,
   ObjectA,
   Convertir,
-  filterMember,filterPriority
+  filterMember,filterPriority,afficherLoading,cacherLoading
 } from "./ui.js";
 import {
   loadCard,
@@ -36,7 +36,7 @@ const btndoneAi = document.getElementById("sumbit-Ai");
 const formAi = document.getElementById("from_Ai");
 const btnTheme=document.getElementById("theme")
   const theme = localStorage.getItem("theme");
-
+const loading = document.getElementById("loading");
 if (theme === "dark") {
     document.documentElement.classList.add("dark");
     btnTheme.textContent = "☀️ Light Mode";
@@ -53,12 +53,16 @@ if (theme === "dark") {
  const datae = await loadCard()
 async function appel() {
   try {
+    afficherLoading();
     const datae = await loadCard();
     afficher(datae);
   } catch (error) {
     console.log("Erreur :", error);
     ressailler();
   }
+  finally {
+        cacherLoading();
+    }
 }
 appel();
 
